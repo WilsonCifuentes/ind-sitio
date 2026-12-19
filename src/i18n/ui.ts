@@ -5,7 +5,7 @@ export const contacto = {
   correo: 'wcifuentestigo@gmail.com',
   linkedin: 'https://www.linkedin.com/in/wilson-cifuentes-ind/',
   // Clave gratuita de https://web3forms.com (se crea con tu correo). Mientras diga PENDIENTE, el formulario no envía.
-  web3formsKey: 'PENDIENTE',
+  web3formsKey: '22c9b593-2a6b-4a42-ab59-fd7ca837f328',
 };
 
 export const ui = {
