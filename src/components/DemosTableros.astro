@@ -1,0 +1,45 @@
+---
+// Demos interactivas con DATOS FICTICIOS. Recrean la estructura de tableros reales sin exponer información de clientes.
+const demos = [
+  { id: 'demo-ventas', titulo: 'Ventas vs. presupuesto', industria: 'Comercial / distribución', kpis: '% de cumplimiento · crecimiento vs. año anterior' },
+  { id: 'demo-merma', titulo: 'Merma por etapa de producción', industria: 'Manufactura', kpis: '% de merma por etapa vs. meta' },
+  { id: 'demo-nps', titulo: 'NPS y experiencia del cliente', industria: 'Inmobiliaria y eventos', kpis: 'NPS mensual · respuestas' },
+];
+---
+<div class="rejilla rejilla--3 demos">
+  {demos.map((d) => (
+    <figure class="tarjeta demo">
+      <div class="demo__grafico" id={d.id} role="img" aria-label={`Tablero de demostración: ${d.titulo}`}></div>
+      <figcaption>
+        <h3>{d.titulo}</h3>
+        <p class="demo__meta">{d.industria}</p>
+        <p class="demo__kpis">{d.kpis}</p>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+<p class="demos__nota">Datos ficticios con fines de demostración. Pasa el cursor sobre los gráficos para ver el detalle.</p>
+
+<script>
+  // Carga diferida: la librería de gráficos solo se descarga cuando la galería está cerca de verse.
+  const primera = document.getElementById('demo-ventas');
+  if (primera) {
+    const obs = new IntersectionObserver(async (entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) {
+        obs.disconnect();
+        const { iniciarDemos } = await import('../scripts/demos');
+        iniciarDemos();
+      }
+    }, { rootMargin: '400px' });
+    obs.observe(primera);
+  }
+</script>
+
+<style>
+  .demo { margin: 0; padding: 1.25rem; }
+  .demo__grafico { height: 240px; width: 100%; }
+  .demo h3 { margin: 1rem 0 .2rem; font-size: 1.05rem; }
+  .demo__meta { color: var(--azul); font-weight: 600; font-size: .85rem; margin: 0; }
+  .demo__kpis { color: var(--texto-suave); font-size: .88rem; margin: .2rem 0 0; }
+  .demos__nota { color: var(--texto-suave); font-size: .85rem; margin-top: 1rem; }
+</style>

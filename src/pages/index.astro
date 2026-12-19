@@ -1,0 +1,412 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import DemosTableros from '../components/DemosTableros.astro';
+import { Image } from 'astro:assets';
+import { ui, contacto, enlaceWhatsapp } from '../i18n/ui';
+import fotoEsp32 from '../assets/esp32.jpg';
+
+const t = ui.es;
+const wa = enlaceWhatsapp('es');
+
+const servicios = (await getCollection('servicios', ({ id }) => id.startsWith('es/'))).sort((a, b) => a.data.orden - b.data.orden);
+const casos = (await getCollection('casos', ({ id }) => id.startsWith('es/'))).sort((a, b) => a.data.orden - b.data.orden);
+const destacados = casos.filter((c) => c.data.destacado);
+const otrosCasos = casos.filter((c) => !c.data.destacado);
+
+const cifras = [
+  { valor: '20 años', texto: 'de experiencia en 5 industrias' },
+  { valor: '–25 → 80', texto: 'NPS después de medir y gestionar la experiencia del cliente' },
+  { valor: '–60 %', texto: 'de OPEX con una estrategia basada en datos' },
+  { valor: '50 % → 17 %', texto: 'de merma con recolección automática de datos' },
+  { valor: '1.5 M', texto: 'de activos inventariados en +4,000 ubicaciones' },
+  { valor: '100 %', texto: 'de controles SOX efectivos durante toda la gestión' },
+];
+
+const pasos = [
+  { titulo: 'Diagnóstico', texto: 'Entendemos dónde está tu empresa: datos, procesos y resultados actuales.' },
+  { titulo: 'Metas', texto: 'Definimos metas medibles y los indicadores que dirán si avanzamos.' },
+  { titulo: 'Plan', texto: 'Acciones concretas, responsables y fechas.' },
+  { titulo: 'Seguimiento', texto: 'Tableros que muestran el avance sin esperar al cierre de mes.' },
+  { titulo: 'Ajustes', texto: 'Revisamos y corregimos el rumbo con base en los datos.' },
+  { titulo: 'Resultados', texto: 'Cerramos el ciclo y presentamos lo logrado.' },
+];
+
+const industrias = ['Manufactura', 'Telecomunicaciones', 'Agroindustria', 'Inmobiliaria', 'Servicios'];
+const herramientas = ['Power BI', 'Tableau', 'SQL Server', 'Oracle', 'MySQL', 'SSIS', 'KNIME', 'Power Automate', 'Odoo 18', 'SAP Business One', 'Oracle EBS', 'AWS', 'Google Workspace', 'Microsoft 365'];
+
+const paquetes = [
+  { servicio: 'Inteligencia de Negocios', nombre: 'Tablero de gestión', alcance: 'KPIs, conexión a 1–2 fuentes de datos, un tablero y capacitación.' },
+  { servicio: 'Inteligencia de Negocios', nombre: 'Reportes automáticos', alcance: 'Automatización de un reporte recurrente: ETL, tablero y actualización programada.' },
+  { servicio: 'Estrategia', nombre: 'Plan estratégico pyme', alcance: 'Diagnóstico, metas anuales, indicadores y tablero de seguimiento.' },
+  { servicio: 'Estrategia', nombre: 'Seguimiento trimestral', alcance: 'Revisión de avance, ajustes y presentación de resultados.' },
+  { servicio: 'Administración', nombre: 'Manual de políticas y procedimientos', alcance: 'Levantamiento y documentación de 3–5 procesos clave.' },
+  { servicio: 'ERP y Costos', nombre: 'Modelo de costos', alcance: 'Costeo de producción o importaciones, listas de materiales y precio sugerido.' },
+  { servicio: 'Activos Fijos', nombre: 'Inventario y conciliación', alcance: 'Levantamiento físico, etiquetado con código de barras, conciliación contable y reporte de diferencias. Hardware opcional.' },
+  { servicio: 'Activos Fijos', nombre: 'Control continuo de activos', alcance: 'Política de activos, calendario de conteos cíclicos y tablero de seguimiento.' },
+];
+
+const trayectoria = [
+  { periodo: '2026', rol: 'Gerente Administrativo', empresa: 'Fabricante de malla y productos de alambre' },
+  { periodo: '2025–2026', rol: 'Gerente de Inteligencia de Negocios', empresa: 'Grupo empresarial: inmobiliaria, eventos y manufactura' },
+  { periodo: '2024', rol: 'Consultor de Inteligencia de Negocios', empresa: 'Organización de financiamiento agrícola' },
+  { periodo: '2006–2023', rol: 'De Asistente Técnico a Especialista en Reportes', empresa: 'Operador de telecomunicaciones regional (17 años)' },
+];
+---
+<Base
+  titulo="iND · Inteligencia de Negocios Digital | Consultoría para pymes en Centroamérica"
+  descripcion="Wilson Cifuentes: tableros y reportes automáticos, estrategia, procesos, implementación de ERP y control de activos fijos para pymes de Centroamérica. Diagnóstico inicial gratuito."
+>
+  <!-- PORTADA -->
+  <section class="portada">
+    <div class="contenedor portada__rejilla">
+      <div>
+        <span class="antetitulo">Consultoría para pymes de Centroamérica</span>
+        <h1>Convierto los datos y los procesos de tu empresa en <span class="resaltado">decisiones y resultados medibles</span>.</h1>
+        <p class="portada__sub">20 años en manufactura, telecomunicaciones, agroindustria, inmobiliarias y servicios. Uno la visión de gerencia con la capacidad técnica para construir los datos y tableros que usarás para decidir.</p>
+        <div class="portada__botones">
+          <a href="#contacto" class="boton boton--primario">Agenda tu diagnóstico gratuito <Icono nombre="flecha" /></a>
+          <a href={wa} class="boton boton--whatsapp" target="_blank" rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a>
+        </div>
+      </div>
+      <div class="portada__panel" aria-hidden="true">
+        <div class="panel__barra"><span></span><span></span><span></span></div>
+        <div class="panel__kpis">
+          <div><small>Cumplimiento</small><strong>104 %</strong><em class="sube">▲ 6 %</em></div>
+          <div><small>Merma</small><strong>3.8 %</strong><em class="sube">▼ 1.2 %</em></div>
+          <div><small>NPS</small><strong>80</strong><em class="sube">▲ 105</em></div>
+        </div>
+        <svg class="panel__grafico" viewBox="0 0 300 120" preserveAspectRatio="none">
+          <g fill="#cfe3f4">
+            <rect x="10" y="70" width="26" height="50" rx="3"/><rect x="58" y="60" width="26" height="60" rx="3"/>
+            <rect x="106" y="52" width="26" height="68" rx="3"/><rect x="154" y="40" width="26" height="80" rx="3"/>
+            <rect x="202" y="30" width="26" height="90" rx="3"/><rect x="250" y="16" width="26" height="104" rx="3"/>
+          </g>
+          <polyline points="23,74 71,66 119,50 167,44 215,28 263,14" fill="none" stroke="#0070C0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="panel__nota">Datos ilustrativos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="cifras" aria-label="Resultados">
+    <div class="contenedor cifras__rejilla">
+      {cifras.map((c) => (
+        <div class="cifra"><strong>{c.valor}</strong><span>{c.texto}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Servicios</span>
+        <h2>Cinco formas de ayudarte a decidir mejor</h2>
+        <p>Desde el dato hasta el proceso: cada servicio se apoya en casos reales y resultados medidos.</p>
+      </div>
+      <div class="rejilla rejilla--3">
+        {servicios.map((s) => (
+          <article class="tarjeta servicio">
+            <div class="servicio__icono"><Icono nombre={s.data.icono} /></div>
+            <h3>{s.data.titulo}</h3>
+            <p>{s.data.resumen}</p>
+            <ul class="lista-check">
+              {s.data.incluye.map((i) => <li><Icono nombre="check" />{i}</li>)}
+            </ul>
+          </article>
+        ))}
+        <article class="tarjeta servicio servicio--cta">
+          <h3>¿No sabes por dónde empezar?</h3>
+          <p>En el diagnóstico gratuito revisamos tu situación y te digo qué priorizar, aunque no trabajemos juntos.</p>
+          <a href="#contacto" class="boton boton--primario">Agenda tu diagnóstico</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJO -->
+  <section class="seccion seccion--alt">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Cómo trabajo</span>
+        <h2>Un ciclo que termina en resultados, no en informes</h2>
+      </div>
+      <ol class="pasos">
+        {pasos.map((p, i) => (
+          <li class="paso"><span class="paso__num">{i + 1}</span><h3>{p.titulo}</h3><p>{p.texto}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CASOS -->
+  <section id="casos" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Casos de éxito</span>
+        <h2>Resultados que puedo demostrar</h2>
+        <p>Por confidencialidad, las empresas se describen por su industria.</p>
+      </div>
+      <div class="rejilla rejilla--3">
+        {destacados.map((c) => (
+          <article class="tarjeta caso">
+            <span class="caso__etiqueta">{c.data.servicio}</span>
+            <p class="caso__cifra">{c.data.cifra}</p>
+            <p class="caso__cifra-texto">{c.data.cifraTexto}</p>
+            <h3>{c.data.titulo}</h3>
+            <p class="caso__industria">{c.data.industria}</p>
+            <p><strong>Reto:</strong> {c.data.reto}</p>
+            <p><strong>Solución:</strong> {c.data.solucion}</p>
+          </article>
+        ))}
+      </div>
+      <div class="rejilla rejilla--3 casos-secundarios">
+        {otrosCasos.map((c) => (
+          <article class="caso-mini">
+            <p class="caso__cifra caso__cifra--mini">{c.data.cifra}</p>
+            <div>
+              <h3>{c.data.titulo}</h3>
+              <p>{c.data.cifraTexto} · {c.data.industria}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="seccion seccion--alt">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo">Galería de tableros</span>
+        <h2>Así se ven los tableros que construyo</h2>
+        <p>Recreaciones interactivas de tableros reales, con la misma estructura y KPIs, pero con datos ficticios.</p>
+      </div>
+      <DemosTableros />
+      <div class="campo">
+        <figure class="tarjeta campo__foto">
+          <Image src={fotoEsp32} alt="Dispositivo de recolección de datos con placa ESP32" width={640} quality={75} />
+          <figcaption>Dispositivo IoT con ESP32 para registrar datos de producción automáticamente.</figcaption>
+        </figure>
+        <div class="campo__texto">
+          <span class="antetitulo">Del sensor al tablero</span>
+          <h3>Tableros que viven en la operación</h3>
+          <p>En una planta de productos de arcilla, instalé sensores con placas ESP32 para registrar datos sin digitación manual. El tablero de merma se muestra en una pantalla del laboratorio de calidad, a la vista del personal.</p>
+          <p class="campo__resultado"><strong>Resultado:</strong> la merma bajó de 50 % a 17 %.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIAS Y HERRAMIENTAS -->
+  <section class="seccion">
+    <div class="contenedor rejilla rejilla--2">
+      <div>
+        <span class="antetitulo">Industrias</span>
+        <h2>Experiencia en sectores distintos</h2>
+        <ul class="chips">{industrias.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div>
+        <span class="antetitulo">Herramientas</span>
+        <h2>Trabajo con lo que ya usas</h2>
+        <ul class="chips chips--claro">{herramientas.map((h) => <li>{h}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAQUETES -->
+  <section id="paquetes" class="seccion seccion--oscura">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="antetitulo antetitulo--claro">Cómo contratar</span>
+        <h2>Empieza con un diagnóstico gratuito</h2>
+        <p>Una reunión de 45–60 minutos (virtual o presencial en Guatemala) y un resumen de una página con hallazgos, prioridades y una propuesta de siguiente paso.</p>
+        <a href="#contacto" class="boton boton--primario">Agenda tu diagnóstico gratuito</a>
+      </div>
+      <h3 class="paquetes__titulo">Paquetes con alcance definido</h3>
+      <div class="rejilla rejilla--3 paquetes">
+        {paquetes.map((p) => (
+          <article class="paquete">
+            <span>{p.servicio}</span>
+            <h4>{p.nombre}</h4>
+            <p>{p.alcance}</p>
+          </article>
+        ))}
+        <article class="paquete paquete--medida">
+          <span>A la medida</span>
+          <h4>Cotización a la medida</h4>
+          <p>Implementaciones de ERP, migraciones y proyectos que combinan varios servicios.</p>
+        </article>
+      </div>
+      <p class="paquetes__precio">El precio depende del alcance; lo definimos juntos después del diagnóstico.</p>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="seccion">
+    <div class="contenedor sobre">
+      <div class="sobre__foto">
+        <img src="/img/foto-wilson.jpg" alt="Wilson Cifuentes" width="197" height="231" />
+      </div>
+      <div>
+        <span class="antetitulo">Sobre mí</span>
+        <h2>Wilson Cifuentes</h2>
+        <p class="sobre__rol">Consultor principal de iND · Gerente administrativo y de operaciones</p>
+        <p>Tengo 20 años de experiencia en manufactura, telecomunicaciones, agroindustria, inmobiliarias y servicios. Me especializo en implementación de ERP, control de inventarios y activos fijos, costeo, gobierno de compras e inteligencia de negocios. Combino la gestión de equipos y procesos con la capacidad técnica de construir los datos y tableros que la gerencia usa para decidir.</p>
+        <ul class="trayectoria">
+          {trayectoria.map((r) => (
+            <li><span>{r.periodo}</span><div><strong>{r.rol}</strong><br />{r.empresa}</div></li>
+          ))}
+        </ul>
+        <p class="sobre__formacion"><strong>Formación:</strong> Lic. en Business Analytics, ADEN University (en curso) · Lic. en Administración de Empresas, Universidad Galileo (pensum cerrado).<br />
+        <strong>Certificaciones:</strong> Lean Six Sigma White Belt · KNIME L1 · Power BI Avanzado · Introducción a AWS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="seccion seccion--alt">
+    <div class="contenedor contacto">
+      <div>
+        <span class="antetitulo">Contacto</span>
+        <h2>Hablemos de tu empresa</h2>
+        <p>Cuéntame qué te preocupa hoy: reportes que tardan, costos que no cuadran, procesos sin control o metas sin seguimiento. Te respondo en menos de 24 horas hábiles.</p>
+        <div class="contacto__canales">
+          <a href={wa} class="boton boton--whatsapp" target="_blank" rel="noopener"><Icono nombre="whatsapp" /> {contacto.whatsappVisible}</a>
+          <a href={`mailto:${contacto.correo}`} class="boton boton--secundario"><Icono nombre="correo" /> {contacto.correo}</a>
+        </div>
+      </div>
+      <form class="tarjeta formulario" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={contacto.web3formsKey} />
+        <input type="hidden" name="subject" value="Nueva solicitud de diagnóstico desde el sitio iND" />
+        <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" />
+        <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+        <label>Empresa<input name="empresa" autocomplete="organization" /></label>
+        <div class="formulario__fila">
+          <label>Correo<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Teléfono / WhatsApp<input type="tel" name="telefono" autocomplete="tel" /></label>
+        </div>
+        <label>¿Qué servicio te interesa?
+          <select name="servicio">
+            <option>Diagnóstico gratuito</option>
+            {servicios.map((s) => <option>{s.data.titulo}</option>)}
+            <option>No estoy seguro</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+        <button type="submit" class="boton boton--primario">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .resaltado { color: var(--azul); }
+  .portada { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem); background: linear-gradient(180deg, #f3f7fb 0%, #fff 100%); }
+  .portada__rejilla { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
+  .portada__sub { font-size: 1.15rem; color: var(--texto-suave); max-width: 600px; }
+  .portada__botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+  .portada__panel { background: #fff; border: 1px solid var(--borde); border-radius: 18px; box-shadow: 0 20px 50px rgba(11,37,69,.12); padding: 1.2rem 1.4rem 1rem; }
+  .panel__barra { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .panel__barra span { width: 10px; height: 10px; border-radius: 50%; background: var(--borde); }
+  .panel__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: 1rem; }
+  .panel__kpis div { background: var(--fondo-alt); border-radius: 10px; padding: .7rem; }
+  .panel__kpis small { display: block; color: var(--texto-suave); font-size: .75rem; }
+  .panel__kpis strong { display: block; color: var(--marino); font-size: clamp(1.05rem, 4vw, 1.35rem); white-space: nowrap; }
+  .panel__kpis em { font-style: normal; font-size: .75rem; font-weight: 700; }
+  .sube { color: var(--verde); }
+  .panel__grafico { width: 100%; height: 140px; }
+  .panel__nota { font-size: .72rem; color: var(--texto-suave); text-align: right; margin: .3rem 0 0; }
+
+  .cifras { background: var(--marino); color: #fff; padding: 2.5rem 0; }
+  .cifras__rejilla { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; }
+  .cifra strong { display: block; font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.1; }
+  .cifra span { font-size: .85rem; color: #b9cbe0; line-height: 1.35; display: block; margin-top: .35rem; }
+
+  .servicio__icono { width: 52px; height: 52px; border-radius: 12px; background: #e6f1fa; color: var(--azul); display: grid; place-items: center; margin-bottom: 1rem; }
+  .servicio__icono :global(svg) { width: 28px; height: 28px; }
+  .servicio p { color: var(--texto-suave); }
+  .lista-check { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; font-size: .95rem; }
+  .lista-check li { display: flex; gap: .5rem; align-items: flex-start; }
+  .lista-check :global(svg) { width: 18px; height: 18px; color: var(--verde); flex-shrink: 0; margin-top: .25rem; }
+  .servicio--cta { background: var(--azul); color: #e6f1fa; border-color: var(--azul); display: flex; flex-direction: column; justify-content: center; }
+  .servicio--cta h3 { color: #fff; }
+  .servicio--cta p { color: #e6f1fa; }
+  .servicio--cta .boton { background: #fff; color: var(--azul); align-self: flex-start; box-shadow: none; }
+
+  .pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; counter-reset: paso; }
+  .paso { position: relative; }
+  .paso__num { width: 40px; height: 40px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: .8rem; }
+  .paso h3 { font-size: 1.05rem; }
+  .paso p { font-size: .92rem; color: var(--texto-suave); }
+
+  .caso__etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--azul); background: #e6f1fa; padding: .2rem .6rem; border-radius: 999px; }
+  .caso__cifra { font-size: 2.3rem; font-weight: 800; color: var(--azul); margin: .8rem 0 0; line-height: 1.1; }
+  .caso__cifra-texto { color: var(--texto-suave); font-size: .9rem; margin-bottom: 1rem; }
+  .caso__industria { font-size: .85rem; color: var(--texto-suave); margin-top: -.3rem; }
+  .caso p { font-size: .95rem; }
+  .casos-secundarios { margin-top: 1.5rem; }
+  .caso-mini { display: flex; gap: 1rem; align-items: center; border-left: 4px solid var(--azul); padding: .4rem 0 .4rem 1rem; }
+  .caso-mini h3 { font-size: 1rem; margin: 0; }
+  .caso-mini p { margin: 0; font-size: .88rem; color: var(--texto-suave); }
+  .caso__cifra--mini { font-size: 1.4rem; margin: 0; min-width: 7.5rem; }
+
+  .campo { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 2.5rem; align-items: center; margin-top: 3rem; }
+  .campo__foto { margin: 0; padding: .8rem; }
+  .campo__foto img { border-radius: 10px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 12%; width: 100%; height: auto; }
+  .campo__foto figcaption { font-size: .85rem; color: var(--texto-suave); margin-top: .6rem; }
+  .campo__resultado { font-size: 1.1rem; color: var(--marino); }
+
+  .chips { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chips li { background: var(--azul); color: #fff; padding: .45rem 1rem; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+  .chips--claro li { background: var(--fondo-alt); color: var(--marino); border: 1px solid var(--borde); }
+
+  .antetitulo--claro { color: #7cc1f2; }
+  .paquetes__titulo { margin-top: 3rem; }
+  .paquete { border: 1px solid rgba(255,255,255,.14); border-radius: var(--radio); padding: 1.4rem; background: rgba(255,255,255,.04); }
+  .paquete span { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #7cc1f2; }
+  .paquete h4 { color: #fff; font-size: 1.1rem; margin: .4rem 0; }
+  .paquete p { font-size: .93rem; margin: 0; }
+  .paquete--medida { border-style: dashed; }
+  .paquetes__precio { margin-top: 1.5rem; color: #b9cbe0; font-size: .95rem; }
+
+  .sobre { display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: start; }
+  .sobre__foto { width: 240px; height: 240px; border-radius: 50%; overflow: hidden; border: 6px solid #e6f1fa; box-shadow: var(--sombra); }
+  /* La foto del CV trae un marco negro: se amplía para ocultarlo dentro del círculo */
+  .sobre__foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.32); transform-origin: 50% 45%; }
+  .sobre__rol { color: var(--azul); font-weight: 600; margin-top: -.4rem; }
+  .trayectoria { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .9rem; }
+  .trayectoria li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; font-size: .95rem; }
+  .trayectoria span { font-weight: 700; color: var(--azul); }
+  .sobre__formacion { font-size: .92rem; color: var(--texto-suave); }
+
+  .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contacto__canales { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; margin-top: 1.5rem; }
+  .formulario { display: grid; gap: 1rem; }
+  .formulario label { display: grid; gap: .35rem; font-weight: 600; font-size: .92rem; color: var(--marino); }
+  .formulario input, .formulario select, .formulario textarea {
+    font: inherit; font-weight: 400; padding: .7rem .85rem; border: 1px solid var(--borde); border-radius: 10px; background: #fff; color: var(--texto);
+  }
+  .formulario input:focus, .formulario select:focus, .formulario textarea:focus { border-color: var(--azul); outline: 2px solid rgba(0,112,192,.2); }
+  .formulario__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .formulario .boton { justify-content: center; }
+  .oculto { display: none; }
+
+  @media (max-width: 1024px) {
+    .cifras__rejilla { grid-template-columns: repeat(3, 1fr); }
+    .pasos { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .portada__rejilla, .campo, .sobre, .contacto { grid-template-columns: 1fr; }
+    .portada__panel { max-width: 480px; }
+    .sobre__foto { width: 180px; height: 180px; }
+  }
+  @media (max-width: 560px) {
+    .cifras__rejilla, .pasos { grid-template-columns: repeat(2, 1fr); }
+    .formulario__fila { grid-template-columns: 1fr; }
+    .trayectoria li { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

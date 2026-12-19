@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 80 1600 540" role="img" aria-label="iND Inteligencia de Negocios Digital">
+  <g fill="none" stroke="#0070C0" stroke-width="18">
+    <path d="M152 512V128a22 22 0 0 1 22-22h566a22 22 0 0 1 22 22v384"/>
+    <rect x="198" y="152" width="516" height="315"/>
+    <path d="M42 549h358v6a14 14 0 0 0 14 14h80a14 14 0 0 0 14-14v-6h363v14a34 34 0 0 1-34 34H76a34 34 0 0 1-34-34z"/>
+  </g>
+  <g fill="none" stroke="#0070C0" stroke-width="14">
+    <rect x="238" y="204" width="42" height="176"/>
+    <rect x="304" y="270" width="42" height="110"/>
+    <rect x="370" y="325" width="42" height="55"/>
+    <path d="M231 404h212V197"/>
+    <path d="M418 300l-90-90M322 244v-40h40"/>
+  </g>
+  <g fill="#0070C0">
+    <path d="M582 305V210a95 95 0 1 0 68 162z"/>
+    <path d="M592 298v-88a88 88 0 0 1 88 88z"/>
+    <path d="M600 310h80a88 88 0 0 1-24 58z"/>
+    <rect x="820" y="175" width="55" height="35"/>
+  </g>
+  <rect x="818" y="219" width="59" height="126" rx="6" fill="#7A93AE" stroke="#0B2545" stroke-width="2"/>
+  <rect x="824" y="233" width="47" height="96" fill="#4E7FA8"/>
+  <g stroke="#0B2545" stroke-width="2.5" fill="none">
+    <path d="M832 252l4 4 7-8M848 252h14M832 270l4 4 7-8M848 270h14M832 288l4 4 7-8M848 288h14M832 306l4 4 7-8M848 306h14"/>
+  </g>
+  <text x="895" y="342" fill="#0070C0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="215" letter-spacing="2">ND</text>
+  <text x="820" y="400" fill="#0070C0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="38" letter-spacing="2">Inteligencia de Negocios Digital</text>
+</svg>
