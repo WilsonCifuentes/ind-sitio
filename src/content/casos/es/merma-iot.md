@@ -5,7 +5,7 @@ servicio: Inteligencia de Negocios
 cifra: "50 % → 17 %"
 cifraTexto: de merma en producción
 reto: La planta perdía la mitad de lo producido y no tenía datos confiables para saber dónde.
-solucion: Recolección automática de datos con placas ESP32 programadas en MicroPython y tableros de merma por etapa visibles en la planta.
+solucion: Placas ESP32 programadas en MicroPython que envían los datos al tablero de producción, para que el personal decida el mejor momento de continuar con cada proceso (moldeo, extrusión, secado y quemado), y tableros de merma por etapa visibles en la planta.
 destacado: true
 orden: 1
 ---
