@@ -279,9 +279,10 @@ const trayectoria = [
           <a href={`mailto:${contacto.correo}`} class="boton boton--secundario"><Icono nombre="correo" /> {contacto.correo}</a>
         </div>
       </div>
-      <form class="tarjeta formulario" action="https://api.web3forms.com/submit" method="POST">
+      <form class="tarjeta formulario" id="formulario-contacto" action="https://api.web3forms.com/submit" method="POST" data-activo={contacto.web3formsKey !== 'PENDIENTE' ? 'si' : 'no'}>
         <input type="hidden" name="access_key" value={contacto.web3formsKey} />
         <input type="hidden" name="subject" value="Nueva solicitud de diagnóstico desde el sitio iND" />
+        <input type="hidden" name="from_name" value="Sitio web iND" />
         <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" />
         <label>Nombre<input name="nombre" required autocomplete="name" /></label>
         <label>Empresa<input name="empresa" autocomplete="organization" /></label>
@@ -298,10 +299,56 @@ const trayectoria = [
         </label>
         <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
         <button type="submit" class="boton boton--primario">Enviar solicitud</button>
+        <p class="formulario__estado" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 </Base>
+
+<script>
+  // Envío del formulario sin salir de la página, con mensaje de confirmación.
+  const form = document.getElementById('formulario-contacto') as HTMLFormElement | null;
+  const estado = form?.querySelector('.formulario__estado') as HTMLElement | null;
+  const wa = 'https://wa.me/50252030137';
+
+  function mostrar(texto: string, tipo: 'ok' | 'error' | 'enviando') {
+    if (!estado) return;
+    estado.textContent = texto;
+    estado.dataset.tipo = tipo;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.dataset.activo !== 'si') {
+      mostrar('El formulario se está configurando. Mientras tanto, escríbeme por WhatsApp o correo.', 'error');
+      return;
+    }
+    const boton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    boton.disabled = true;
+    mostrar('Enviando…', 'enviando');
+    try {
+      const datos = Object.fromEntries(new FormData(form));
+      // El correo del visitante queda como "responder a", para contestarle directo.
+      (datos as Record<string, unknown>).replyto = datos.email;
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(datos),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        form.reset();
+        mostrar('¡Gracias! Recibí tu solicitud y te responderé en menos de 24 horas hábiles.', 'ok');
+      } else {
+        throw new Error(json.message || 'Error');
+      }
+    } catch {
+      mostrar(`No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp: ${wa}`, 'error');
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>
 
 <style>
   .resaltado { color: var(--azul); }
@@ -394,6 +441,11 @@ const trayectoria = [
   .formulario__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .formulario .boton { justify-content: center; }
   .oculto { display: none; }
+  .formulario__estado { margin: 0; font-size: .95rem; font-weight: 600; min-height: 1.4em; }
+  .formulario__estado[data-tipo='ok'] { color: var(--verde); }
+  .formulario__estado[data-tipo='error'] { color: #b23b37; }
+  .formulario__estado[data-tipo='enviando'] { color: var(--texto-suave); }
+  .formulario button:disabled { opacity: .6; cursor: wait; }
 
   @media (max-width: 1024px) {
     .cifras__rejilla { grid-template-columns: repeat(3, 1fr); }
